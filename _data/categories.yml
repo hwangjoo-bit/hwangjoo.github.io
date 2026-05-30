@@ -1,25 +1,9 @@
 - slug: nlp
   title: NLP
-  description: "Tokenization, embeddings, transformers, language modeling, and evaluation."
   accent: teal
 - slug: ai-robotics
   title: AI Robotics
-  description: "Perception, planning, control, embodied AI, and robot learning."
   accent: amber
-- slug: deep-learning
-  title: Deep Learning
-  description: "Architectures, optimization, training methods, and implementation notes."
-  accent: blue
-- slug: paper-reviews
-  title: Paper Reviews
-  description: "Structured notes on research papers: problem, method, evidence, and limits."
-  accent: graphite
 - slug: projects
   title: Projects
-  description: "Build logs, experiments, demos, and lessons from implementation."
   accent: green
-- slug: notes
-  title: Notes
-  description: "Short reflections, study logs, and connections between topics."
-  accent: slate
-

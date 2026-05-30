@@ -8,9 +8,6 @@ layout: default
 <section class="page-heading">
   <p class="eyebrow">Category</p>
   <h1>{{ category_info.title | default: page.title }}</h1>
-  {% if category_info.description %}
-    <p>{{ category_info.description }}</p>
-  {% endif %}
 </section>
 
 <section class="section-shell">
@@ -33,4 +30,3 @@ layout: default
     <p class="empty-state">No posts in this category yet.</p>
   {% endif %}
 </section>
-

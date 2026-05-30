@@ -54,10 +54,7 @@ Use one of these categories:
 ```text
 nlp
 ai-robotics
-deep-learning
-paper-reviews
 projects
-notes
 ```
 
 ## Publish
