@@ -1,0 +1,36 @@
+title: "Hwangjoo's AI Notes"
+author: "hwangjoo-bit"
+description: "Learning notes on NLP, AI robotics, papers, and projects."
+url: "https://hwangjoo-bit.github.io"
+baseurl: ""
+lang: "en"
+timezone: "Asia/Seoul"
+
+permalink: /:categories/:year/:month/:day/:title/
+markdown: kramdown
+kramdown:
+  input: GFM
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+
+nav:
+  - label: Home
+    url: /
+  - label: Categories
+    url: /categories/
+  - label: About
+    url: /about/
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      author: "hwangjoo-bit"

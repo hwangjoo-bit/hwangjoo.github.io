@@ -1,0 +1,29 @@
+---
+layout: default
+---
+
+<article class="post">
+  <header class="post-header">
+    <p class="post-meta">{{ page.date | date: "%B %-d, %Y" }}</p>
+    <h1>{{ page.title }}</h1>
+    {% if page.summary %}
+      <p class="post-summary">{{ page.summary }}</p>
+    {% endif %}
+
+    {% if page.categories %}
+      <div class="tag-list" aria-label="Post categories">
+        {% for category_slug in page.categories %}
+          {% assign category_info = site.data.categories | where: "slug", category_slug | first %}
+          <a href="{{ '/categories/' | append: category_slug | append: '/' | relative_url }}">
+            {{ category_info.title | default: category_slug }}
+          </a>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </header>
+
+  <div class="post-content">
+    {{ content }}
+  </div>
+</article>
+

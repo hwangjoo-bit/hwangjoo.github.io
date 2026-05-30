@@ -1,0 +1,62 @@
+---
+layout: default
+---
+
+<section class="hero">
+  <img class="hero-image" src="{{ '/assets/img/hero-ai-notes.png' | relative_url }}" alt="">
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="hero-content">
+    <p class="eyebrow">Learning notes in public</p>
+    <h1>Understanding NLP, AI, and robotics from first principles.</h1>
+    <p class="hero-copy">
+      A personal blog for turning papers, experiments, and implementation details into durable explanations.
+    </p>
+    <div class="hero-actions">
+      <a class="button primary" href="#recent">Read latest</a>
+      <a class="button secondary" href="{{ '/categories/' | relative_url }}">Browse categories</a>
+    </div>
+  </div>
+</section>
+
+<section class="section-shell" aria-labelledby="categories-heading">
+  <div class="section-heading">
+    <p class="eyebrow">Topics</p>
+    <h2 id="categories-heading">Categories</h2>
+  </div>
+
+  <div class="category-grid">
+    {% for category in site.data.categories %}
+      <a class="category-card accent-{{ category.accent }}" href="{{ '/categories/' | append: category.slug | append: '/' | relative_url }}">
+        <span>{{ category.title }}</span>
+        <p>{{ category.description }}</p>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section-shell section-muted" id="recent" aria-labelledby="recent-heading">
+  <div class="section-heading">
+    <p class="eyebrow">Latest</p>
+    <h2 id="recent-heading">Recent posts</h2>
+  </div>
+
+  {% if site.posts.size > 0 %}
+    <div class="post-list">
+      {% for post in site.posts limit: 6 %}
+        <a class="post-row" href="{{ post.url | relative_url }}">
+          <div>
+            <p class="post-meta">{{ post.date | date: "%B %-d, %Y" }}</p>
+            <h3>{{ post.title }}</h3>
+            {% if post.summary %}
+              <p>{{ post.summary }}</p>
+            {% endif %}
+          </div>
+          <span class="post-arrow" aria-hidden="true">Read</span>
+        </a>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="empty-state">No posts yet. Add your first post in `_posts/`.</p>
+  {% endif %}
+</section>
+

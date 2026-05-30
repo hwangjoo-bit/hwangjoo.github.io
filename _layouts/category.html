@@ -1,0 +1,36 @@
+---
+layout: default
+---
+
+{% assign category_info = site.data.categories | where: "slug", page.category | first %}
+{% assign posts = site.categories[page.category] %}
+
+<section class="page-heading">
+  <p class="eyebrow">Category</p>
+  <h1>{{ category_info.title | default: page.title }}</h1>
+  {% if category_info.description %}
+    <p>{{ category_info.description }}</p>
+  {% endif %}
+</section>
+
+<section class="section-shell">
+  {% if posts and posts.size > 0 %}
+    <div class="post-list">
+      {% for post in posts %}
+        <a class="post-row" href="{{ post.url | relative_url }}">
+          <div>
+            <p class="post-meta">{{ post.date | date: "%B %-d, %Y" }}</p>
+            <h2>{{ post.title }}</h2>
+            {% if post.summary %}
+              <p>{{ post.summary }}</p>
+            {% endif %}
+          </div>
+          <span class="post-arrow" aria-hidden="true">Read</span>
+        </a>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="empty-state">No posts in this category yet.</p>
+  {% endif %}
+</section>
+
